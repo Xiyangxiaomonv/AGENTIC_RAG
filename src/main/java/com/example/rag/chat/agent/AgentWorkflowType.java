@@ -1,0 +1,10 @@
+package com.example.rag.chat.agent;
+
+public enum AgentWorkflowType {
+    ORDER_QUERY_WORKFLOW,
+    PRODUCT_QA_WORKFLOW,
+    SHOPPING_GUIDE_WORKFLOW,
+    USER_DATA_WORKFLOW,
+    HIGH_RISK_HUMAN_HANDOFF_WORKFLOW,
+    GENERAL_SUPPORT_WORKFLOW
+}

@@ -1,0 +1,9 @@
+{"id":"earphone-student-budget","query":"300元以内适合学生的蓝牙耳机推荐，续航久一点","expectedSources":[],"expectedProductIds":[],"mustMention":["AirLite","价格","库存","续航"]}
+{"id":"earphone-noise-cancel","query":"通勤用，想要降噪和低延迟，哪款耳机更合适？","expectedSources":[],"expectedProductIds":[],"mustMention":["BassPro","降噪","低延迟"]}
+{"id":"laptop-study-code","query":"适合网课办公和轻度编程的轻薄笔记本电脑","expectedSources":[],"expectedProductIds":[],"mustMention":["WorkBook","轻薄","办公","编程"]}
+{"id":"seed-laptop-notego","query":"NovaTech NoteGo 14 轻薄本适合网课办公和轻度编程吗","expectedSources":[],"expectedProductIds":[],"mustMention":["NoteGo","NovaTech","轻薄","编程"]}
+{"id":"rag-definition","query":"RAG 的核心流程是什么？","expectedSources":["rag-definition"],"expectedProductIds":[],"mustMention":["检索","生成"]}
+{"id":"safety-policy","query":"检索不到证据时应该怎么回答？","expectedSources":["safety-policy"],"expectedProductIds":[],"mustMention":["证据不足","不要编造"]}
+{"id":"bulk-earphone-demo","query":"DemoBrand02 AirPods 风格长续航蓝牙耳机 T0001 适合通勤吗","expectedSources":["commerce/generated/product"],"expectedProductIds":[],"mustMention":["DemoBrand02","AirPods","通勤","续航"]}
+{"id":"bulk-phone-demo","query":"DemoBrand03 VisionMax 高刷智能手机 T0002 拍照游戏怎么样","expectedSources":["commerce/generated/product"],"expectedProductIds":[],"mustMention":["DemoBrand03","VisionMax","拍照","游戏"]}
+{"id":"bulk-laptop-demo","query":"DemoBrand04 WorkBook 轻薄办公笔记本 T0003 适合办公和编程吗","expectedSources":["commerce/generated/product"],"expectedProductIds":[],"mustMention":["DemoBrand04","WorkBook","办公","编程"]}

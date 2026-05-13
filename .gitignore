@@ -1,0 +1,77 @@
+# Java / Maven build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Frontend build outputs and dependencies
+frontend/dist/
+frontend/node_modules/
+frontend/.vite/
+frontend/*.tsbuildinfo
+frontend/vite.config.js
+frontend/vite.config.d.ts
+
+# Logs and runtime files
+logs/
+*.log
+*.pid
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Temporary files
+cp.txt
+tmp-upload.txt
+tmp/
+temp/
+*.tmp
+
+# Environment files. Keep examples, never commit real values.
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.local
+
+# Spring Boot runtime config files can contain API keys and DB passwords.
+src/main/resources/application.yaml
+src/main/resources/application.yml
+src/main/resources/application.properties
+src/main/resources/application-*.yaml
+src/main/resources/application-*.yml
+src/main/resources/application-*.properties
+!src/main/resources/application.example.yaml
+!src/main/resources/application-example.yaml
+!src/main/resources/application-*.example.yaml
+!src/main/resources/application-*.example.yml
+!src/main/resources/application-*.example.properties
+src/main/resources/*-private.*
+src/main/resources/*-secret.*
+src/main/resources/private/
+src/main/resources/secrets/
+
+# Private keys, certs, and local keystores
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_rsa.*
+id_ed25519
+id_ed25519.*
+
+# Local databases, generated uploads, and local data volumes
+*.db
+*.sqlite
+*.sqlite3
+data/
+uploads/
+

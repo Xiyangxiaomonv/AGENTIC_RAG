@@ -1,0 +1,139 @@
+spring:
+  application:
+    name: RAG
+  datasource:
+    url: ${POSTGRES_URL:jdbc:postgresql://127.0.0.1:5432/postgres}
+    username: ${POSTGRES_USERNAME:postgres}
+    password: ${POSTGRES_PASSWORD:replace-me}
+    driver-class-name: org.postgresql.Driver
+  sql:
+    init:
+      mode: always
+      encoding: UTF-8
+
+server:
+  port: 8080
+
+llm:
+  provider: openai
+  api-key: ${LLM_API_KEY:${DASHSCOPE_API_KEY:replace-me}}
+  base-url: ${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}
+  chat-model: ${LLM_CHAT_MODEL:qwen2.5-7b-instruct}
+  temperature: 0.2
+  max-output-tokens: 1024
+  timeout-seconds: 60
+
+chat:
+  stream-enabled: true
+  max-history-rounds: 10
+
+rag:
+  enabled: true
+  top-k: 5
+  min-score: 0.2
+  chunk-size: 800
+  chunk-overlap: 120
+  rerank-enabled: false
+  rerank-provider: simple
+  citation-enabled: true
+  seed-snippets: []
+
+knowledge-seed:
+  enabled: true
+  rebuild-on-start: true
+  embedding-enabled: false
+  generated-product-knowledge-enabled: true
+  generated-product-limit: 1000
+  resource-chunk-size: 320
+  resource-chunk-overlap: 40
+  resource-locations:
+    - classpath:seed-knowledge/agent-policies.md
+    - classpath:seed-knowledge/ecommerce-guides.md
+
+prompt:
+  guardrail-enabled: true
+  version: v1.0
+  system-instruction: "You are a careful ecommerce customer-service RAG assistant."
+  answer-style: "Answer concisely, cite evidence when available, and avoid unsupported claims."
+  no-evidence-reply: "I do not have enough evidence to answer this reliably."
+
+memory:
+  enabled: true
+  short-term-window: 8
+  long-term-enabled: true
+  store: jdbc
+  ttl-days: 30
+
+embedding:
+  provider: openai
+  model: ${EMBEDDING_MODEL:text-embedding-v3}
+  dimension: 1536
+  api-key: ${EMBEDDING_API_KEY:${LLM_API_KEY:replace-me}}
+  base-url: ${EMBEDDING_BASE_URL:${LLM_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}}
+  batch-size: 16
+
+multimodal:
+  vision-enabled: true
+  vision-model: qwen-vl-max
+  vision-prompt: "Describe the uploaded image or document and extract information relevant to the user's question."
+  vision-timeout-seconds: 30
+  vision-max-retries: 2
+  vision-retry-backoff-ms: 300
+
+agent:
+  enabled: true
+  prompt-version: v1
+  max-tool-calls-per-turn: 5
+  high-risk-human-handoff: true
+  default-workflow: general-support
+  workflows:
+    general-support:
+      enabled: true
+      priority: 999
+      intent: GENERAL_SUPPORT
+      risk-level: LOW
+      workflow-type: GENERAL_SUPPORT_WORKFLOW
+      human-handoff: false
+      match-any: []
+      steps:
+        - tool: rag_search
+          arguments:
+            query: "{message}"
+  tools:
+    rag_search:
+      enabled: true
+      risk-level: LOW
+      allowed-workflows: [ORDER_QUERY_WORKFLOW, PRODUCT_QA_WORKFLOW, SHOPPING_GUIDE_WORKFLOW, USER_DATA_WORKFLOW, GENERAL_SUPPORT_WORKFLOW]
+    product_search:
+      enabled: true
+      risk-level: LOW
+      allowed-workflows: [PRODUCT_QA_WORKFLOW, SHOPPING_GUIDE_WORKFLOW]
+    order_lookup:
+      enabled: true
+      risk-level: LOW
+      allowed-workflows: [ORDER_QUERY_WORKFLOW]
+    user_data_lookup:
+      enabled: true
+      risk-level: MEDIUM
+      allowed-workflows: [USER_DATA_WORKFLOW]
+    human_handoff:
+      enabled: true
+      risk-level: LOW
+      allowed-workflows: [HIGH_RISK_HUMAN_HANDOFF_WORKFLOW]
+  risk-classifier:
+    enabled: true
+    high-risk-workflow: high-risk-human-handoff
+    min-token-overlap: 2
+    ambiguous-markers: []
+    high-risk-examples: {}
+  approval:
+    enabled: true
+    initial-state: CREATED
+    terminal-states: [APPROVED, REJECTED, CANCELLED, CLOSED]
+    transitions:
+      CREATED: [PENDING_REVIEW, CANCELLED]
+      PENDING_REVIEW: [APPROVED, REJECTED, CANCELLED]
+      APPROVED: [CLOSED]
+      REJECTED: [CLOSED]
+      CANCELLED: []
+      CLOSED: []
